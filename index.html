@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VeriNex - Simulação Detalhada do Sistema</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Tela de Introdução -->
+    <div id="intro-screen" class="screen active">
+        <div class="intro-container">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <h1>VeriNex</h1>
+                <p class="subtitle">Sistema Avançado de Detecção de Notícias Falsas</p>
+                <p class="version">Simulação Interativa v3.0</p>
+            </div>
+            
+            <div class="project-details">
+                <div class="detail-card">
+                    <i class="fas fa-university"></i>
+                    <h3>Universidade Federal do Pará</h3>
+                    <p>Instituto de Tecnologia</p>
+                    <p>Engenharia da Computação</p>
+                </div>
+                <div class="detail-card">
+                    <i class="fas fa-users"></i>
+                    <h3>Equipe NEXEL</h3>
+                    <p>Nicolas Almir</p>
+                    <p>Josué Armando</p>
+                    <p>Daniel Oliveira</p>
+                    <p>Isaac Francisco</p>
+                    <p>Maycon de Souza</p>
+                </div>
+                <div class="detail-card">
+                    <i class="fas fa-user-tie"></i>
+                    <h3>Orientador</h3>
+                    <p>Prof. Dr. Fabrício Rossy</p>
+                    <p>de Lima Lobato</p>
+                </div>
+            </div>
+            
+            <div class="simulation-explanation">
+                <h3><i class="fas fa-info-circle"></i> O que esta simulação demonstra:</h3>
+                <div class="explanation-steps">
+                    <div class="step-expl">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h4>Processamento de Texto</h4>
+                            <p>Limpeza, normalização e remoção de stopwords</p>
+                        </div>
+                    </div>
+                    <div class="step-expl">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h4>Tokenização</h4>
+                            <p>Divisão do texto em unidades significativas (tokens)</p>
+                        </div>
+                    </div>
+                    <div class="step-expl">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h4>TF-IDF Detalhado</h4>
+                            <p>Cálculo vetorial passo a passo com visualização 3D</p>
+                        </div>
+                    </div>
+                    <div class="step-expl">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <h4>Regressão Logística</h4>
+                            <p>Função sigmoide, pesos e classificação explicados</p>
+                        </div>
+                    </div>
+                    <div class="step-expl">
+                        <div class="step-number">5</div>
+                        <div class="step-content">
+                            <h4>Resultado Final</h4>
+                            <p>Análise completa com métricas de confiança</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tech-stack">
+                <h3><i class="fas fa-tools"></i> Tecnologias Utilizadas</h3>
+                <div class="tech-icons">
+                    <div class="tech-icon">
+                        <i class="fas fa-calculator"></i>
+                        <span>TF-IDF</span>
+                    </div>
+                    <div class="tech-icon">
+                        <i class="fas fa-project-diagram"></i>
+                        <span>Regressão Logística</span>
+                    </div>
+                    <div class="tech-icon">
+                        <i class="fab fa-python"></i>
+                        <span>Flask</span>
+                    </div>
+                    <div class="tech-icon">
+                        <i class="fab fa-js"></i>
+                        <span>JavaScript</span>
+                    </div>
+                    <div class="tech-icon">
+                        <i class="fas fa-brain"></i>
+                        <span>Scikit-learn</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="simulation-controls-intro">
+                <button id="start-btn" class="btn-primary">
+                    <i class="fas fa-play"></i> Iniciar Simulação Detalhada
+                </button>
+                
+                <div class="initial-speed-control">
+                    <label for="initial-speed">
+                        <i class="fas fa-tachometer-alt"></i> Velocidade Inicial:
+                    </label>
+                    <select id="initial-speed" class="speed-select">
+                        <option value="0.1">0.1x (Muito Lento)</option>
+                        <option value="0.25">0.25x (Lento)</option>
+                        <option value="0.5">0.5x (Moderado)</option>
+                        <option value="1" selected>1x (Normal)</option>
+                        <option value="2">2x (Rápido)</option>
+                        <option value="4">4x (Muito Rápido)</option>
+                    </select>
+                    <div class="speed-info">
+                        <i class="fas fa-info-circle"></i>
+                        <span>A velocidade pode ser ajustada durante a simulação</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div id="progress-fill" class="progress-fill"></div>
+                </div>
+                <div class="progress-steps">
+                    <div class="step active">
+                        <div class="step-circle">1</div>
+                        <div class="step-label">Texto</div>
+                    </div>
+                    <div class="step">
+                        <div class="step-circle">2</div>
+                        <div class="step-label">Tokens</div>
+                    </div>
+                    <div class="step">
+                        <div class="step-circle">3</div>
+                        <div class="step-label">TF-IDF</div>
+                    </div>
+                    <div class="step">
+                        <div class="step-circle">4</div>
+                        <div class="step-label">Sigmoide</div>
+                    </div>
+                    <div class="step">
+                        <div class="step-circle">5</div>
+                        <div class="step-label">Classificação</div>
+                    </div>
+                    <div class="step">
+                        <div class="step-circle">6</div>
+                        <div class="step-label">Resultado</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-note">
+                <i class="fas fa-exclamation-triangle"></i>
+                <p>Esta é uma simulação educacional. O sistema real VeriNex alcançou 82% de eficácia após correção de viés no dataset.</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Tela de Simulação -->
+    <div id="simulation-screen" class="screen">
+        <!-- Header Superior -->
+        <div class="simulation-header">
+            <div class="header-left">
+                <div class="simulation-title">
+                    <h2><i class="fas fa-robot"></i> Simulação VeriNex</h2>
+                    <div class="simulation-subtitle">Processo de Detecção de Fake News</div>
+                </div>
+                
+                <div class="step-indicator">
+                    <div class="current-step-info">
+                        <span class="step-number" id="step-number">1</span>
+                        <span class="step-separator">/</span>
+                        <span class="total-steps">6</span>
+                    </div>
+                    <div class="step-name" id="step-name">Processamento de Texto</div>
+                </div>
+            </div>
+            
+            <div class="header-center">
+                <div class="time-controls">
+                    <div class="time-display">
+                        <i class="fas fa-clock"></i>
+                        <span id="time-display">00:00.0</span>
+                    </div>
+                    <div class="simulation-speed">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span id="speed-display">1.0x</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="header-right">
+                <div class="controls">
+                    <button id="pause-btn" class="control-btn" title="Pausar/Continuar (Espaço)">
+                        <i class="fas fa-pause"></i>
+                        <span class="btn-label">Pausar</span>
+                    </button>
+                    
+                    <button id="step-back-btn" class="control-btn" title="Voltar passo (←)">
+                        <i class="fas fa-step-backward"></i>
+                        <span class="btn-label">Voltar</span>
+                    </button>
+                    
+                    <button id="step-forward-btn" class="control-btn" title="Avançar passo (→)">
+                        <i class="fas fa-step-forward"></i>
+                        <span class="btn-label">Avançar</span>
+                    </button>
+                    
+                    <div class="speed-control-container">
+                        <label for="speed-control">
+                            <i class="fas fa-running"></i>
+                        </label>
+                        <input type="range" id="speed-control" min="0.1" max="4" step="0.1" value="1" class="speed-slider">
+                        <div class="speed-value" id="speed-value">1.0x</div>
+                    </div>
+                    
+                    <button id="reset-btn" class="control-btn danger" title="Reiniciar simulação (R)">
+                        <i class="fas fa-redo"></i>
+                        <span class="btn-label">Reiniciar</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Área Principal de Simulação -->
+        <div class="simulation-main">
+            <!-- Visualização Central -->
+            <div class="main-visualization">
+                <div class="visualization-header">
+                    <h3><i class="fas fa-eye"></i> Visualização em Tempo Real</h3>
+                    <div class="visualization-info">
+                        <div class="info-item">
+                            <i class="fas fa-microchip"></i>
+                            <span id="current-process">Inicializando...</span>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-chart-bar"></i>
+                            <span id="current-metric">Aguardando dados...</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="visualization-container" class="visualization-area">
+                    <!-- Animação será renderizada aqui -->
+                </div>
+                
+                <div class="process-explanation">
+                    <div class="explanation-header">
+                        <h4><i class="fas fa-info-circle"></i> Explicação Detalhada do Processo</h4>
+                        <div class="formula-display" id="current-formula">
+                            Aguardando início...
+                        </div>
+                    </div>
+                    <div class="explanation-content" id="explanation-content">
+                        O sistema VeriNex está sendo inicializado. Esta simulação mostrará cada etapa do processo de detecção de fake news em detalhes.
+                    </div>
+                    <div class="technical-details" id="technical-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Status:</span>
+                            <span class="detail-value" id="process-status">Pronto para iniciar</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Progresso:</span>
+                            <span class="detail-value" id="process-progress">0%</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Iteração:</span>
+                            <span class="detail-value" id="process-iteration">0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Painel Lateral de Métricas -->
+            <div class="side-panel">
+                <!-- Painel de TF-IDF -->
+                <div class="metric-panel" id="tfidf-panel">
+                    <div class="panel-header">
+                        <i class="fas fa-calculator"></i>
+                        <h4>Cálculo TF-IDF</h4>
+                    </div>
+                    <div class="panel-content">
+                        <div class="formula-display-metric">
+                            TF-IDF(t,d) = TF(t,d) × IDF(t)
+                        </div>
+                        
+                        <div class="calculation-steps">
+                            <div class="calculation-step">
+                                <div class="step-title">
+                                    <i class="fas fa-arrow-right"></i>
+                                    <span>TF (Frequência do Termo)</span>
+                                </div>
+                                <div class="step-formula">
+                                    TF(t,d) = freq(t,d) / total_terms(d)
+                                </div>
+                                <div class="step-values">
+                                    <div class="value-row">
+                                        <span class="label">Frequência:</span>
+                                        <span class="value" id="tf-frequency">0</span>
+                                    </div>
+                                    <div class="value-row">
+                                        <span class="label">Total termos:</span>
+                                        <span class="value" id="tf-total">0</span>
+                                    </div>
+                                    <div class="value-row result">
+                                        <span class="label">TF resultado:</span>
+                                        <span class="value" id="tf-result">0.000</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="calculation-step">
+                                <div class="step-title">
+                                    <i class="fas fa-arrow-right"></i>
+                                    <span>IDF (Frequência Inversa)</span>
+                                </div>
+                                <div class="step-formula">
+                                    IDF(t) = log(N / df(t))
+                                </div>
+                                <div class="step-values">
+                                    <div class="value-row">
+                                        <span class="label">N (total docs):</span>
+                                        <span class="value" id="idf-total-docs">1000</span>
+                                    </div>
+                                    <div class="value-row">
+                                        <span class="label">df(t) (docs com t):</span>
+                                        <span class="value" id="idf-docs-with-term">0</span>
+                                    </div>
+                                    <div class="value-row result">
+                                        <span class="label">IDF resultado:</span>
+                                        <span class="value" id="idf-result">0.000</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="calculation-step final">
+                                <div class="step-title">
+                                    <i class="fas fa-equals"></i>
+                                    <span>TF-IDF Final</span>
+                                </div>
+                                <div class="step-formula">
+                                    TF-IDF = TF × IDF
+                                </div>
+                                <div class="step-values">
+                                    <div class="value-row">
+                                        <span class="label">TF:</span>
+                                        <span class="value" id="final-tf">0.000</span>
+                                    </div>
+                                    <div class="value-row">
+                                        <span class="label">IDF:</span>
+                                        <span class="value" id="final-idf">0.000</span>
+                                    </div>
+                                    <div class="value-row result">
+                                        <span class="label">TF-IDF:</span>
+                                        <span class="value highlight" id="tfidf-final">0.000</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="progress-section">
+                            <div class="progress-info">
+                                <span>Progresso do cálculo:</span>
+                                <span id="tfidf-progress-text">0%</span>
+                            </div>
+                            <div class="progress-bar-metric">
+                                <div class="progress-fill-metric" id="tfidf-progress-bar"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Painel de Sigmoide -->
+                <div class="metric-panel" id="sigmoid-panel">
+                    <div class="panel-header">
+                        <i class="fas fa-chart-line"></i>
+                        <h4>Função Sigmoide</h4>
+                    </div>
+                    <div class="panel-content">
+                        <div class="formula-display-metric">
+                            σ(z) = 1 / (1 + e^{-z})
+                        </div>
+                        
+                        <div class="sigmoid-controls">
+                            <div class="control-group">
+                                <label for="z-value-slider">z = w·x + b</label>
+                                <div class="slider-container">
+                                    <input type="range" id="z-value-slider" min="-6" max="6" step="0.1" value="0">
+                                    <div class="slider-values">
+                                        <span>-6</span>
+                                        <span>0</span>
+                                        <span>+6</span>
+                                    </div>
+                                </div>
+                                <div class="value-display">
+                                    <span class="label">z atual:</span>
+                                    <span class="value" id="current-z">0.0</span>
+                                </div>
+                            </div>
+                            
+                            <div class="sigmoid-result">
+                                <div class="result-display">
+                                    <span class="formula">σ(</span>
+                                    <span class="z-value" id="display-z">0.0</span>
+                                    <span class="formula">) = </span>
+                                    <span class="probability" id="sigmoid-probability">0.500</span>
+                                </div>
+                                <div class="probability-bar">
+                                    <div class="bar-background">
+                                        <div class="bar-fill" id="sigmoid-bar"></div>
+                                        <div class="threshold-line"></div>
+                                    </div>
+                                    <div class="bar-labels">
+                                        <span class="label-false">0.0</span>
+                                        <span class="label-threshold">0.5</span>
+                                        <span class="label-true">1.0</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="sigmoid-explain">
+                            <div class="explain-item">
+                                <i class="fas fa-arrow-down" style="color: #ff5252;"></i>
+                                <span>Se σ(z) < 0.5 → Classifica como <strong>FALSA</strong></span>
+                            </div>
+                            <div class="explain-item">
+                                <i class="fas fa-arrow-up" style="color: #4caf50;"></i>
+                                <span>Se σ(z) ≥ 0.5 → Classifica como <strong>VERDADEIRA</strong></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Painel de Resultados -->
+                <div class="metric-panel" id="results-panel">
+                    <div class="panel-header">
+                        <i class="fas fa-clipboard-check"></i>
+                        <h4>Resultados da Análise</h4>
+                    </div>
+                    <div class="panel-content">
+                        <div class="result-visualization">
+                            <div class="confidence-meter">
+                                <div class="meter-header">
+                                    <span class="label-false">FALSA</span>
+                                    <span class="label-true">VERDADEIRA</span>
+                                </div>
+                                <div class="meter-body">
+                                    <div class="meter-scale">
+                                        <div class="scale-tick" style="left: 0%">0</div>
+                                        <div class="scale-tick" style="left: 25%">25</div>
+                                        <div class="scale-tick" style="left: 50%">50</div>
+                                        <div class="scale-tick" style="left: 75%">75</div>
+                                        <div class="scale-tick" style="left: 100%">100</div>
+                                    </div>
+                                    <div class="meter-bar">
+                                        <div class="meter-fill" id="confidence-fill"></div>
+                                        <div class="meter-indicator" id="confidence-indicator"></div>
+                                    </div>
+                                </div>
+                                <div class="meter-value">
+                                    <span>Confiança:</span>
+                                    <span class="value" id="confidence-value">0%</span>
+                                </div>
+                            </div>
+                            
+                            <div class="verdict-display" id="verdict-display">
+                                <div class="verdict-icon">
+                                    <i class="fas fa-question-circle"></i>
+                                </div>
+                                <div class="verdict-text">AGUARDANDO</div>
+                                <div class="verdict-subtext">Processamento em andamento</div>
+                            </div>
+                            
+                            <div class="result-metrics">
+                                <div class="metric-grid">
+                                    <div class="metric-item">
+                                        <i class="fas fa-clock"></i>
+                                        <div class="metric-content">
+                                            <div class="metric-label">Tempo</div>
+                                            <div class="metric-value" id="result-time">0.0s</div>
+                                        </div>
+                                    </div>
+                                    <div class="metric-item">
+                                        <i class="fas fa-cubes"></i>
+                                        <div class="metric-content">
+                                            <div class="metric-label">Tokens</div>
+                                            <div class="metric-value" id="result-tokens">0</div>
+                                        </div>
+                                    </div>
+                                    <div class="metric-item">
+                                        <i class="fas fa-brain"></i>
+                                        <div class="metric-content">
+                                            <div class="metric-label">Precisão</div>
+                                            <div class="metric-value" id="result-accuracy">82%</div>
+                                        </div>
+                                    </div>
+                                    <div class="metric-item">
+                                        <i class="fas fa-balance-scale"></i>
+                                        <div class="metric-content">
+                                            <div class="metric-label">Viés</div>
+                                            <div class="metric-value" id="result-bias">Corrigido</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Console de Logs -->
+        <div class="console-panel">
+            <div class="console-header">
+                <h3><i class="fas fa-terminal"></i> Console do Sistema</h3>
+                <div class="console-controls">
+                    <button id="clear-log-btn" class="btn-small">
+                        <i class="fas fa-trash"></i> Limpar
+                    </button>
+                    <button id="export-log-btn" class="btn-small">
+                        <i class="fas fa-download"></i> Exportar
+                    </button>
+                    <div class="log-count">
+                        <i class="fas fa-list"></i>
+                        <span id="log-count">0</span> entradas
+                    </div>
+                </div>
+            </div>
+            <div class="console-body" id="log-container">
+                <!-- Logs serão adicionados aqui -->
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <div class="simulation-footer">
+            <div class="footer-left">
+                <div class="status-indicator">
+                    <div class="status-dot" id="status-dot"></div>
+                    <span id="system-status">Sistema pronto</span>
+                </div>
+            </div>
+            <div class="footer-center">
+                <div class="performance-metrics">
+                    <div class="perf-item">
+                        <i class="fas fa-memory"></i>
+                        <span>CPU: <span id="cpu-usage">0%</span></span>
+                    </div>
+                    <div class="perf-item">
+                        <i class="fas fa-database"></i>
+                        <span>Memória: <span id="memory-usage">0 MB</span></span>
+                    </div>
+                    <div class="perf-item">
+                        <i class="fas fa-bolt"></i>
+                        <span>Iterações: <span id="iteration-count">0</span></span>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-right">
+                <button id="help-btn" class="btn-help">
+                    <i class="fas fa-question-circle"></i> Ajuda
+                </button>
+                <button id="fullscreen-btn" class="btn-help">
+                    <i class="fas fa-expand"></i> Tela Cheia
+                </button>
+            </div>
+        </div>
+        
+        <!-- Modal de Ajuda -->
+        <div id="help-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2><i class="fas fa-question-circle"></i> Ajuda da Simulação</h2>
+                    <button class="close-modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="help-section">
+                        <h3><i class="fas fa-gamepad"></i> Controles</h3>
+                        <div class="help-grid">
+                            <div class="help-item">
+                                <div class="help-key">Espaço</div>
+                                <div class="help-desc">Pausar/Continuar</div>
+                            </div>
+                            <div class="help-item">
+                                <div class="help-key">←</div>
+                                <div class="help-desc">Voltar passo</div>
+                            </div>
+                            <div class="help-item">
+                                <div class="help-key">→</div>
+                                <div class="help-desc">Avançar passo</div>
+                            </div>
+                            <div class="help-item">
+                                <div class="help-key">R</div>
+                                <div class="help-desc">Reiniciar</div>
+                            </div>
+                            <div class="help-item">
+                                <div class="help-key">F</div>
+                                <div class="help-desc">Tela cheia</div>
+                            </div>
+                            <div class="help-item">
+                                <div class="help-key">H</div>
+                                <div class="help-desc">Ajuda</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="help-section">
+                        <h3><i class="fas fa-tachometer-alt"></i> Controles de Velocidade</h3>
+                        <p>Use o slider ou as teclas:</p>
+                        <div class="help-grid">
+                            <div class="help-item">
+                                <div class="help-key">-</div>
+                                <div class="help-desc">Diminuir velocidade</div>
+                            </div>
+                            <div class="help-item">
+                                <div class="help-key">+</div>
+                                <div class="help-desc">Aumentar velocidade</div>
+                            </div>
+                            <div class="help-item">
+                                <div class="help-key">1</div>
+                                <div class="help-desc">Velocidade 1x</div>
+                            </div>
+                            <div class="help-item">
+                                <div class="help-key">2</div>
+                                <div class="help-desc">Velocidade 2x</div>
+                            </div>
+                            <div class="help-item">
+                                <div class="help-key">3</div>
+                                <div class="help-desc">Velocidade 4x</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="help-section">
+                        <h3><i class="fas fa-lightbulb"></i> Dicas</h3>
+                        <ul>
+                            <li>Use velocidade lenta (0.1x) para ver todos os detalhes</li>
+                            <li>Passe o mouse sobre elementos para mais informações</li>
+                            <li>Clique em elementos interativos para explorar</li>
+                            <li>Use as setas para revisitar passos importantes</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
